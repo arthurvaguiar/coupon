@@ -19,7 +19,7 @@ public class CouponResource {
 
     @PostMapping
     public ResponseEntity<CouponResponseDTO> create(@RequestBody CouponRequestDTO coupon) {
-        return ResponseEntity.ok(service.createCoupon(coupon));
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.createCoupon(coupon));
     }
 
     @DeleteMapping("/{id}")
